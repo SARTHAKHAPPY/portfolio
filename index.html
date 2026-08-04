@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sarthak Gupta - Android Developer</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --accent: #00d4ff;
+      --dark: #0f0f1e;
+      --text: #1a1a2e;
+      --light: #f8f9ff;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: #0a0e27;
+      overflow-x: hidden;
+    }
+
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f0f1e 100%);
+      z-index: -1;
+    }
+
+    .animated-bg::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      top: -100px;
+      right: -100px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .animated-bg::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(118, 75, 162, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      bottom: 100px;
+      left: -50px;
+      animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(30px); }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 14, 39, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+      padding: 18px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    nav .logo {
+      font-size: 1.8em;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+    }
+
+    nav .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    nav .nav-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+      font-size: 0.95em;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    nav .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      transition: width 0.3s;
+    }
+
+    nav .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    nav .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      margin-top: 80px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      max-width: 1000px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(102, 126, 234, 0.15);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      color: var(--accent);
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-size: 0.9em;
+      font-weight: 600;
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1 {
+      font-size: 5em;
+      font-weight: 900;
+      margin-bottom: 20px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 50%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -2px;
+    }
+
+    .hero .subtitle {
+      font-size: 1.5em;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(102, 126, 234, 0.8));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .hero .description {
+      font-size: 1.15em;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 50px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.9;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .btn {
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      transition: left 0.3s;
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: var(--white);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 60px rgba(0, 212, 255, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 212, 255, 0.1);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .social-links a {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(102, 126, 234, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.3s;
+      font-size: 1.3em;
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .social-links a:hover {
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      color: var(--white);
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.3);
+      border-color: transparent;
+    }
+
+    section {
+      padding: 120px 50px;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    section h2 {
+      font-size: 3em;
+      font-weight: 900;
+      margin-bottom: 60px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -1px;
+    }
+
+    .about {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+      border-top: 1px solid rgba(102, 126, 234, 0.1);
+      border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.1em;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 25px;
+      line-height: 2;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .stat {
+      background: rgba(102, 126, 234, 0.1);
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+
+    .stat:hover {
+      transform: translateY(-10px);
+      background: rgba(102, 126, 234, 0.15);
+      border-color: rgba(102, 126, 234, 0.4);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+    }
+
+    .stat-number {
+      font-size: 3em;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 1.05em;
+    }
+
+    .skills {
+      background: transparent;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 35px;
+    }
+
+    .skill-card {
+      background: rgba(102, 126, 234, 0.08);
+      padding: 45px;
+      border-radius: 18px;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-15px);
+      background: rgba(102, 126, 234, 0.15);
+      border-color: rgba(102, 126, 234, 0.4);
+      box-shadow: 0 25px 60px rgba(102, 126, 234, 0.2);
+    }
+
+    .skill-card h3 {
+      color: var(--accent);
+      margin-bottom: 25px;
+      font-size: 1.3em;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .skill-card ul {
+      list-style: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .skill-card li {
+      padding: 12px 0;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s;
+    }
+
+    .skill-card li:hover {
+      color: var(--accent);
+      transform: translateX(8px);
+    }
+
+    .skill-card li::before {
+      content: '◆';
+      color: var(--accent);
+      font-size: 1.2em;
+    }
+
+    .projects {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+      border-top: 1px solid rgba(102, 126, 234, 0.1);
+      border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 45px;
+    }
+
+    .project-card {
+      background: rgba(102, 126, 234, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+      position: relative;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      z-index: 0;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card:hover {
+      transform: translateY(-20px);
+      border-color: rgba(102, 126, 234, 0.4);
+      box-shadow: 0 30px 70px rgba(0, 212, 255, 0.2);
+    }
+
+    .project-header {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(102, 126, 234, 0.2));
+      padding: 40px;
+      border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-header h3 {
+      font-size: 1.4em;
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .project-date {
+      font-size: 0.9em;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 600;
+    }
+
+    .project-body {
+      padding: 35px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-body > p {
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 1.05em;
+    }
+
+    .project-tech {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .tech-tag {
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--accent);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 700;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      transition: all 0.3s;
+    }
+
+    .tech-tag:hover {
+      background: rgba(0, 212, 255, 0.25);
+      border-color: rgba(0, 212, 255, 0.5);
+    }
+
+    .project-body ul {
+      list-style: none;
+    }
+
+    .project-body li {
+      padding: 12px 0;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.8;
+      display: flex;
+      gap: 12px;
+      font-weight: 500;
+    }
+
+    .project-body li::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(0, 212, 255, 0.15);
+      color: var(--accent);
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.9em;
+      font-weight: 700;
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      transition: all 0.3s;
+    }
+
+    .project-link:hover {
+      background: rgba(0, 212, 255, 0.25);
+      border-color: rgba(0, 212, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .education {
+      background: transparent;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+
+    .education-card {
+      background: rgba(102, 126, 234, 0.08);
+      padding: 45px;
+      border-radius: 18px;
+      border-left: 5px solid var(--accent);
+      border-top: 1px solid rgba(102, 126, 234, 0.2);
+      border-right: 1px solid rgba(102, 126, 234, 0.2);
+      border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .education-card:hover {
+      transform: translateY(-12px);
+      background: rgba(102, 126, 234, 0.15);
+      border-color: rgba(102, 126, 234, 0.4);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+    }
+
+    .education-card h3 {
+      color: var(--accent);
+      font-size: 1.3em;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .education-card .institution {
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1.05em;
+    }
+
+    .education-card .year {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.95em;
+      font-weight: 600;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .cert-grid.second-row {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 66.666%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cert-item {
+      background: rgba(102, 126, 234, 0.08);
+      padding: 30px;
+      border-radius: 15px;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid rgba(102, 126, 234, 0.2);
+      border-right: 1px solid rgba(102, 126, 234, 0.2);
+      border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+      transition: all 0.3s;
+      backdrop-filter: blur(10px);
+      text-align: center;
+    }
+
+    .cert-item:hover {
+      transform: translateY(-8px);
+      background: rgba(102, 126, 234, 0.15);
+      border-color: rgba(102, 126, 234, 0.4);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2);
+    }
+
+    .cert-item strong {
+      color: rgba(255, 255, 255, 0.9);
+      display: block;
+      margin-bottom: 12px;
+      font-size: 1em;
+      font-weight: 700;
+    }
+
+    .cert-item .year {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    footer {
+      background: linear-gradient(135deg, rgba(15, 15, 30, 0.9), rgba(26, 26, 62, 0.9));
+      border-top: 1px solid rgba(102, 126, 234, 0.2);
+      color: rgba(255, 255, 255, 0.8);
+      text-align: center;
+      padding: 70px 50px;
+      backdrop-filter: blur(10px);
+    }
+
+    footer h2 {
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    footer p {
+      margin-bottom: 30px;
+      font-size: 1.1em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    footer .footer-links {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    footer .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: all 0.3s;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer .footer-links a:hover {
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    footer .copyright {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.9em;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      nav .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.8em;
+      }
+
+      .hero .subtitle {
+        font-size: 1.2em;
+      }
+
+      section {
+        padding: 60px 20px;
+      }
+
+      section h2 {
+        font-size: 2.2em;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+
+      .cert-grid,
+      .cert-grid.second-row {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="animated-bg"></div>
+
+  <nav>
+    <div class="logo">SG</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-star"></i> Android Developer & Mobile Innovator
+      </div>
+      <h1>Sarthak Gupta</h1>
+      <p class="subtitle">Crafting Beautiful Mobile Experiences</p>
+      <p class="description">
+        Passionate Android Developer & Computer Science Student specializing in Kotlin, Firebase, and modern mobile architecture. 
+        Building scalable, user-centric applications that solve real-world problems.
+      </p>
+      <div class="cta-buttons">
+        <a href="#projects" class="btn btn-primary">
+          <i class="fas fa-rocket"></i> View My Work
+        </a>
+        <a href="mailto:sarthak.gupta.happy1111@gmail.com" class="btn btn-secondary">
+          <i class="fas fa-envelope"></i> Get In Touch
+        </a>
+      </div>
+      <div class="social-links">
+        <a href="https://github.com/SARTHAKHAPPY" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/sarthak-gupta-0443002aa" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:sarthak.gupta.happy1111@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>
+          I'm a passionate Android Developer and Master's student in Computer Applications at United Institute of Management, Prayagraj. 
+          With expertise in Kotlin, Java, and Firebase, I've built several production-ready mobile applications as personal projects.
+        </p>
+        <p>
+          My journey spans from architecting robust Android ecosystems to full-stack web development with React and TypeScript. 
+          I'm obsessed with clean code, intuitive UX, and solving complex technical challenges through continuous learning.
+        </p>
+        <p>
+          Currently exploring advanced patterns like MVVM architecture, Jetpack Compose, and reactive programming with Kotlin Coroutines. 
+          Always learning, always growing, and ready to contribute to impactful projects.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">4+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Dedication</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Growth Mindset</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2>Technical Expertise</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>📱 Android & Mobile</h3>
+        <ul>
+          <li>Android SDK & Studio</li>
+          <li>Kotlin & Java</li>
+          <li>Firebase Suite</li>
+          <li>Retrofit & REST APIs</li>
+          <li>Gradle (Kotlin DSL)</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>🌐 Web Development</h3>
+        <ul>
+          <li>React.js & TypeScript</li>
+          <li>TailwindCSS</li>
+          <li>TanStack Query</li>
+          <li>Recharts</li>
+          <li>shadcn/ui</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>💻 Programming</h3>
+        <ul>
+          <li>Kotlin</li>
+          <li>Java</li>
+          <li>JavaScript</li>
+          <li>TypeScript</li>
+          <li>HTML & CSS</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>🛠️ Tools & Platforms</h3>
+        <ul>
+          <li>Git & GitHub</li>
+          <li>VS Code</li>
+          <li>RESTful APIs</li>
+          <li>Netlify & Vercel</li>
+          <li>Firebase</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>📚 Learning Path</h3>
+        <ul>
+          <li>Jetpack Compose</li>
+          <li>MVVM Architecture</li>
+          <li>Kotlin Coroutines</li>
+          <li>Flow & Reactive</li>
+          <li>Clean Architecture</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <h3>🎯 Core Competencies</h3>
+        <ul>
+          <li>Problem Solving</li>
+          <li>UI/UX Design</li>
+          <li>Code Debugging</li>
+          <li>Data Handling</li>
+          <li>Self-Learning</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2>Featured Projects</h2>
+    <div class="projects-grid">
+      <!-- 2023 Project -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3>📚 Edu Solution Assistant</h3>
+          <p class="project-date">Jan 2023 – May 2023</p>
+        </div>
+        <div class="project-body">
+          <p>Book Recommendation Android Application</p>
+          <div class="project-tech">
+            <span class="tech-tag">Android Studio</span>
+            <span class="tech-tag">Kotlin</span>
+            <span class="tech-tag">Firebase</span>
+          </div>
+          <ul>
+            <li>Personalized book recommendations engine</li>
+            <li>Firebase backend with real-time sync</li>
+            <li>User preference-based suggestions</li>
+            <li>Clean architecture & intuitive UI</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/SARTHAKHAPPY/eDu-Solution-Assistant" target="_blank" class="project-link">
+              <i class="fab fa-github"></i> View Code
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2024 Project -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3>🍕 Waves of Food</h3>
+          <p class="project-date">May 2024 – Jun 2024</p>
+        </div>
+        <div class="project-body">
+          <p>Food Delivery Platform (Customer & Admin Apps)</p>
+          <div class="project-tech">
+            <span class="tech-tag">Kotlin</span>
+            <span class="tech-tag">Android SDK</span>
+            <span class="tech-tag">Firebase</span>
+            <span class="tech-tag">Gradle</span>
+          </div>
+          <ul>
+            <li>Two-app ecosystem with customer ordering & admin management</li>
+            <li>Firebase Authentication & Realtime Database integration</li>
+            <li>4 core flows: home, search, cart, checkout</li>
+            <li>Admin dashboards for menu & order management</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/SARTHAKHAPPY/Waves_of_Food" target="_blank" class="project-link">
+              <i class="fab fa-github"></i> View Code
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2025 Project -->
+      <div class="project-card">
+        <div class="project-header">
+          <h3>🌤️ Weather Dashboard</h3>
+          <p class="project-date">Sept 2025 – Oct 2025</p>
+        </div>
+        <div class="project-body">
+          <p>Full-Stack Weather Tracking Application</p>
+          <div class="project-tech">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">TanStack Query</span>
+            <span class="tech-tag">TailwindCSS</span>
+          </div>
+          <ul>
+            <li>Real-time weather tracking with TanStack Query</li>
+            <li>Responsive UI with shadcn/ui & TailwindCSS</li>
+            <li>Light/dark mode & interactive Recharts</li>
+            <li>Live on Netlify • City search & favorites</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/SARTHAKHAPPY/tanstack-shadcn-weather-app" target="_blank" class="project-link">
+              <i class="fab fa-github"></i> View Code
+            </a>
+            <a href="https://tanstack-shadcn.netlify.app" target="_blank" class="project-link">
+              <i class="fas fa-globe"></i> Live Demo
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="education" id="education">
+    <h2>Education</h2>
+    <div class="education-grid">
+      <div class="education-card">
+        <h3>Bachelor of Computer Application</h3>
+        <p class="institution">Ewing Christian College, University of Allahabad</p>
+        <p class="year">2020 – 2023 | Prayagraj</p>
+      </div>
+      <div class="education-card">
+        <h3>Master of Computer Application</h3>
+        <p class="institution">United Institute of Management, Naini</p>
+        <p class="year">2024 – 2026 | Prayagraj</p>
+      </div>
+      <div class="education-card">
+        <h3>IBM Virtual Internship</h3>
+        <p class="institution">Web, Mobile Development & Marketing</p>
+        <p class="year">Sept 2025 – Oct 2025</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 100px;">Professional Certifications</h2>
+    
+    <!-- First Row - 3 Certificates -->
+    <div class="cert-grid">
+      <div class="cert-item">
+        <strong>Computer Concepts Course</strong>
+        <span class="year">NIELIT • 2019</span>
+      </div>
+      <div class="cert-item">
+        <strong>Cyber Security & Ethical Hacking</strong>
+        <span class="year">NIELIT • Dec 2022 – Feb 2023</span>
+      </div>
+      <div class="cert-item">
+        <strong>Data Science Using Python</strong>
+        <span class="year">NIELIT • 2022–23</span>
+      </div>
+    </div>
+
+    <!-- Second Row - 2 Certificates -->
+    <div class="cert-grid second-row">
+      <div class="cert-item">
+        <strong>Android App Development with Kotlin</strong>
+        <span class="year">GeeksforGeeks • Mar – May 2023</span>
+      </div>
+      <div class="cert-item">
+        <strong>ChatGPT AI Workshop</strong>
+        <span class="year">2024</span>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>Let's Build Something Amazing</h2>
+    <p>I'm always interested in hearing about new projects, opportunities, and collaborations.</p>
+    <div class="footer-links">
+      <a href="mailto:sarthak.gupta.happy1111@gmail.com">
+        <i class="fas fa-envelope"></i> Email Me
+      </a>
+      <a href="https://www.linkedin.com/in/sarthak-gupta-0443002aa" target="_blank">
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+      <a href="https://github.com/SARTHAKHAPPY" target="_blank">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+    </div>
+    <p class="copyright">&copy; 2026 Sarthak Gupta. Crafted with passion for mobile development.</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
